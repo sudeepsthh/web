@@ -1281,8 +1281,8 @@ section,.strip{overflow-x:clip}
 @keyframes fly{from{opacity:0;scale:.2}40%{opacity:.8}to{opacity:.15;translate:0 -60px;rotate:25deg;scale:1.3}}
 .fx q{position:absolute;left:50%;top:50%;width:60vmin;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid;border-color:#a855f7 transparent #c084fc transparent;quotes:none;opacity:.5;animation:spin 1.4s linear both}
 @keyframes spin{from{rotate:0deg;scale:.3}to{rotate:360deg;scale:1.5}}
-.fx p{position:absolute;top:calc(50% + 90px);left:50%;translate:-50% 0;font:16px monospace;color:#c084fc;white-space:nowrap;overflow:hidden;width:30ch;animation:typing .7s steps(30) .3s both}
-@keyframes typing{from{width:0}}
+.fx p{position:absolute;top:calc(50% + 90px);left:0;width:100%;margin:0;text-align:center;font:500 clamp(13px,3.6vw,20px) Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e9d5ff;animation:typing .8s ease .3s both}
+@keyframes typing{from{opacity:0;letter-spacing:.8em;filter:blur(8px)}}
 @media (prefers-reduced-motion:no-preference){.hero-tag{animation-delay:1.8s!important}.hero-subtitle{animation-delay:2.1s!important}.hero-links{animation-delay:2.2s!important}}
 </style>
 <style>
@@ -1304,11 +1304,19 @@ section,.strip{overflow-x:clip}
 </style>
 <style>
 #bloom{position:fixed;inset:0;z-index:20001;display:grid;place-items:center;background:#0a0a0a;animation:bloomout .45s ease-in 1.45s forwards}
-#bloom svg{width:min(70vw,420px);overflow:visible;animation:turn 1.9s ease-out both}
-#bloom ellipse{opacity:.85;animation:petal .7s cubic-bezier(.2,1.5,.4,1) var(--d) both}
-#bloom circle{animation:petal .5s ease .8s both}
-@keyframes petal{from{transform:scale(0);opacity:0}}
-@keyframes turn{from{rotate:-90deg}}
+#bloom svg{width:min(75vw,440px);overflow:visible}
+#bloom .hex{fill:rgba(124,58,237,.15);stroke:#c084fc;stroke-width:5;filter:drop-shadow(0 0 10px #a855f7);stroke-dasharray:1;animation:forge .7s ease-in-out both}
+@keyframes forge{from{stroke-dashoffset:1;fill:transparent}}
+#bloom .gear{fill:none;stroke:#7c3aed;stroke-width:5;stroke-dasharray:14 9;animation:gear 1.8s cubic-bezier(.3,.8,.3,1) both}
+@keyframes gear{from{rotate:-160deg;scale:1.6;opacity:0}}
+#bloom text{fill:#fff;font:900 68px Impact,system-ui,sans-serif;text-anchor:middle;dominant-baseline:middle;animation:slam .35s cubic-bezier(.6,0,1,1) .6s both}
+@keyframes slam{from{scale:5;opacity:0}}
+#bloom .wave{fill:none;stroke:#fff;stroke-width:3;animation:wave .6s ease-out .95s both}
+@keyframes wave{from{opacity:0;scale:.3}20%{opacity:1}to{opacity:0;scale:2.8}}
+#bloom .bolt{fill:none;stroke:#e9d5ff;stroke-width:4;filter:drop-shadow(0 0 8px #a855f7);animation:zap .5s steps(1) .9s both}
+@keyframes zap{0%,40%,100%{opacity:0}20%,60%{opacity:1}}
+#bloom svg{animation:shake .25s linear .95s}
+@keyframes shake{25%{translate:-10px 6px}50%{translate:9px -5px}75%{translate:-5px -3px}}
 @keyframes bloomout{to{opacity:0;scale:2.5;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#bloom{display:none}}
 </style>
@@ -1326,8 +1334,10 @@ section,.strip{overflow-x:clip}
 .gallery-item:hover img{scale:1.12;rotate:2deg}
 .gallery-item::before{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transition:left .7s}
 .gallery-item:hover::before{left:130%}
-.cv-section a{animation:pulse 1.8s ease-out infinite}
-@keyframes pulse{from{box-shadow:0 0 0 0 rgba(168,85,247,.7)}to{box-shadow:0 0 0 18px rgba(168,85,247,0)}}
+.cv-section a{display:inline-flex;align-items:center;gap:10px;color:#fff;border-color:transparent;background:linear-gradient(100deg,#7c3aed,#a855f7,#ec4899,#a855f7,#7c3aed) 0 0/300% 100%;animation:liquid 4s linear infinite}
+.cv-section a::after{content:"\2193";font-weight:900;width:1.4em;line-height:1.4;text-align:center;border-bottom:2px solid;overflow:hidden;animation:drop 1.4s ease-in infinite}
+@keyframes liquid{to{background-position:150% 0}}
+@keyframes drop{0%{text-indent:0;line-height:0;opacity:0}60%{line-height:1.6;opacity:1}100%{line-height:2.2;opacity:0}}
 .contact-form-container :is(input,textarea):focus{box-shadow:0 0 18px #a855f7;transition:box-shadow .3s}
 footer{position:relative}
 footer::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#7c3aed,#ec4899,#c084fc,#7c3aed) 0 0/200% 100%;animation:flow 3s linear infinite}
@@ -1335,10 +1345,36 @@ footer::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;b
 footer a{display:inline-block;transition:translate .25s,color .25s}
 footer a:hover{translate:6px 0;color:var(--accent)}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap">
+<style>
+/* ===== WEB INTRO ===== */
+#web{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#0d0716;animation:webout .5s ease-in 1.8s forwards}
+#web svg{position:absolute;width:100%;height:100%}
+#web path{fill:none;stroke:#e9d5ff;stroke-width:1.6;opacity:.75;filter:drop-shadow(0 0 4px #a855f7);stroke-dasharray:1;animation:spinweb .6s ease-out var(--d) both}
+@keyframes spinweb{from{stroke-dashoffset:1;opacity:0}}
+#web div{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .3em;font:900 clamp(40px,9vw,100px) Poppins,system-ui,sans-serif;color:#fff;text-shadow:0 0 20px #0d0716,0 0 40px #a855f7}
+#web b{animation:pop2 .5s cubic-bezier(.2,1.6,.4,1) .8s both}
+#web b+b{animation-delay:1s}
+@keyframes pop2{from{opacity:0;scale:.2}}
+@keyframes webout{to{opacity:0;scale:3;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#web{display:none}}
+</style>
+<style>
+#web{animation-delay:2.4s}
+#web .spider{position:absolute;left:50%;top:0;translate:-50% 0;animation:drop2 1.1s cubic-bezier(.3,1.5,.5,1) .7s both}
+#web .spider::before{content:'';position:absolute;left:50%;bottom:55px;width:2px;height:100vh;background:#e9d5ff}
+#web .spider svg{display:block;filter:drop-shadow(0 0 8px #a855f7);transform-origin:top center;animation:swing 1s ease-in-out 1.6s 2 alternate}
+#web .spider path{fill:none;stroke:#c084fc;stroke-width:3;stroke-linecap:round}
+#web .spider ellipse,#web .spider circle{fill:#a855f7}
+#web .spider .eye{fill:#fff}
+@keyframes drop2{from{transform:translateY(-120px)}to{transform:translateY(calc(50vh - 190px))}}
+@keyframes swing{to{rotate:7deg}}
+#web i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #a855f7;animation:dew .9s ease var(--d) both}
+@keyframes dew{from{opacity:0;scale:0}50%{opacity:1;scale:1.6}to{opacity:.5}}
+</style>
 </head>
 <body data-theme="dark">
-    <div id="bloom" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g transform="rotate(0.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.00s"/></g><g transform="rotate(36.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.04s"/></g><g transform="rotate(72.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.08s"/></g><g transform="rotate(108.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.12s"/></g><g transform="rotate(144.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.16s"/></g><g transform="rotate(180.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.20s"/></g><g transform="rotate(216.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.24s"/></g><g transform="rotate(252.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.28s"/></g><g transform="rotate(288.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.32s"/></g><g transform="rotate(324.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.36s"/></g><g transform="rotate(22.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.30s"/></g><g transform="rotate(67.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.34s"/></g><g transform="rotate(112.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.38s"/></g><g transform="rotate(157.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.42s"/></g><g transform="rotate(202.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.46s"/></g><g transform="rotate(247.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.50s"/></g><g transform="rotate(292.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.54s"/></g><g transform="rotate(337.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.58s"/></g><g transform="rotate(0.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.55s"/></g><g transform="rotate(60.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.59s"/></g><g transform="rotate(120.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.63s"/></g><g transform="rotate(180.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.67s"/></g><g transform="rotate(240.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.71s"/></g><g transform="rotate(300.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.75s"/></g><circle r="11" fill="#fde68a"/></svg></div>
-    <div id="intro" aria-hidden="true"><u class="c" style="--d:1.40s;left:0%"></u><u class="c" style="--d:1.47s;left:20%"></u><u class="c" style="--d:1.54s;left:40%"></u><u class="c" style="--d:1.61s;left:60%"></u><u class="c" style="--d:1.68s;left:80%"></u><u style="--d:1.25s;left:0%"></u><u style="--d:1.32s;left:20%"></u><u style="--d:1.39s;left:40%"></u><u style="--d:1.46s;left:60%"></u><u style="--d:1.53s;left:80%"></u><div class="fx"><s style="left:44%;top:27%;--s:11px;--x:23px;--d:0.02s"></s><s style="left:71%;top:20%;--s:10px;--x:14px;--d:0.03s"></s><s style="left:67%;top:35%;--s:5px;--x:-49px;--d:0.22s"></s><s style="left:11%;top:38%;--s:6px;--x:10px;--d:0.21s"></s><s style="left:75%;top:23%;--s:8px;--x:20px;--d:0.31s"></s><s style="left:10%;top:81%;--s:11px;--x:-54px;--d:0.49s"></s><s style="left:8%;top:79%;--s:7px;--x:-23px;--d:0.21s"></s><s style="left:72%;top:23%;--s:9px;--x:11px;--d:0.41s"></s><s style="left:26%;top:21%;--s:8px;--x:-13px;--d:0.05s"></s><s style="left:94%;top:16%;--s:5px;--x:19px;--d:0.10s"></s><s style="left:90%;top:76%;--s:11px;--x:39px;--d:0.16s"></s><s style="left:77%;top:66%;--s:10px;--x:-22px;--d:0.12s"></s><s style="left:26%;top:39%;--s:6px;--x:13px;--d:0.15s"></s><s style="left:66%;top:51%;--s:12px;--x:-24px;--d:0.30s"></s><s style="left:12%;top:23%;--s:11px;--x:-39px;--d:0.38s"></s><s style="left:22%;top:70%;--s:11px;--x:-55px;--d:0.48s"></s><s style="left:12%;top:79%;--s:10px;--x:-17px;--d:0.35s"></s><s style="left:79%;top:71%;--s:12px;--x:-52px;--d:0.42s"></s><s style="left:37%;top:68%;--s:6px;--x:-53px;--d:0.37s"></s><s style="left:42%;top:90%;--s:12px;--x:-24px;--d:0.36s"></s><s style="left:88%;top:52%;--s:5px;--x:60px;--d:0.23s"></s><s style="left:24%;top:86%;--s:6px;--x:3px;--d:0.03s"></s><s style="left:39%;top:24%;--s:8px;--x:-10px;--d:0.20s"></s><s style="left:66%;top:18%;--s:7px;--x:-3px;--d:0.20s"></s><s style="left:38%;top:25%;--s:11px;--x:50px;--d:0.28s"></s><s style="left:93%;top:61%;--s:10px;--x:27px;--d:0.44s"></s><s style="left:32%;top:27%;--s:6px;--x:-38px;--d:0.08s"></s><s style="left:87%;top:37%;--s:5px;--x:2px;--d:0.42s"></s><s style="left:26%;top:41%;--s:9px;--x:-60px;--d:0.07s"></s><s style="left:71%;top:55%;--s:10px;--x:-44px;--d:0.35s"></s><s style="left:68%;top:87%;--s:5px;--x:-2px;--d:0.45s"></s><s style="left:90%;top:79%;--s:11px;--x:-10px;--d:0.20s"></s><s style="left:16%;top:69%;--s:11px;--x:-53px;--d:0.10s"></s><s style="left:29%;top:64%;--s:7px;--x:-46px;--d:0.17s"></s><s style="left:9%;top:21%;--s:5px;--x:12px;--d:0.08s"></s><s style="left:15%;top:54%;--s:5px;--x:-51px;--d:0.44s"></s><q></q><p>&gt; Computer Science Teacher_</p></div><div class="in-name"><b><i style="--d:0.100s">S</i><i style="--d:0.145s">U</i><i style="--d:0.190s">D</i><i style="--d:0.235s">I</i><i style="--d:0.280s">P</i></b><b><i style="--d:0.325s">S</i><i style="--d:0.370s">H</i><i style="--d:0.415s">R</i><i style="--d:0.460s">E</i><i style="--d:0.505s">S</i><i style="--d:0.550s">T</i><i style="--d:0.595s">H</i><i style="--d:0.640s">A</i></b><em></em></div></div>
+    <div id="web" aria-hidden="true"><svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice"><path pathLength="1" style="--d:0.000s" d="M0 0L1200 0"/><path pathLength="1" style="--d:0.025s" d="M0 0L1081 521"/><path pathLength="1" style="--d:0.050s" d="M0 0L748 938"/><path pathLength="1" style="--d:0.075s" d="M0 0L267 1170"/><path pathLength="1" style="--d:0.100s" d="M0 0L-267 1170"/><path pathLength="1" style="--d:0.125s" d="M0 0L-748 938"/><path pathLength="1" style="--d:0.150s" d="M0 0L-1081 521"/><path pathLength="1" style="--d:0.175s" d="M0 0L-1200 0"/><path pathLength="1" style="--d:0.200s" d="M0 0L-1081 -521"/><path pathLength="1" style="--d:0.225s" d="M0 0L-748 -938"/><path pathLength="1" style="--d:0.250s" d="M0 0L-267 -1170"/><path pathLength="1" style="--d:0.275s" d="M0 0L267 -1170"/><path pathLength="1" style="--d:0.300s" d="M0 0L748 -938"/><path pathLength="1" style="--d:0.325s" d="M0 0L1081 -521"/><path pathLength="1" style="--d:0.30s" d="M60 0Q48 11 54 26Q38 31 37 47Q21 44 13 58Q0 49 -13 58Q-21 44 -37 47Q-38 31 -54 26Q-48 11 -60 0Q-48 -11 -54 -26Q-38 -31 -37 -47Q-21 -44 -13 -58Q-0 -49 13 -58Q21 -44 37 -47Q38 -31 54 -26Q48 -11 60 -0"/><path pathLength="1" style="--d:0.38s" d="M125 0Q100 23 113 54Q80 64 78 98Q44 92 28 122Q0 102 -28 122Q-44 92 -78 98Q-80 64 -113 54Q-100 23 -125 0Q-100 -23 -113 -54Q-80 -64 -78 -98Q-44 -92 -28 -122Q-0 -102 28 -122Q44 -92 78 -98Q80 -64 113 -54Q100 -23 125 -0"/><path pathLength="1" style="--d:0.46s" d="M200 0Q160 36 180 87Q128 102 125 156Q71 148 45 195Q0 164 -45 195Q-71 148 -125 156Q-128 102 -180 87Q-160 36 -200 0Q-160 -36 -180 -87Q-128 -102 -125 -156Q-71 -148 -45 -195Q-0 -164 45 -195Q71 -148 125 -156Q128 -102 180 -87Q160 -36 200 -0"/><path pathLength="1" style="--d:0.54s" d="M290 0Q232 53 261 126Q186 148 181 227Q103 214 65 283Q0 238 -65 283Q-103 214 -181 227Q-186 148 -261 126Q-232 53 -290 0Q-232 -53 -261 -126Q-186 -148 -181 -227Q-103 -214 -65 -283Q-0 -238 65 -283Q103 -214 181 -227Q186 -148 261 -126Q232 -53 290 -0"/><path pathLength="1" style="--d:0.62s" d="M395 0Q316 72 356 171Q253 202 246 309Q141 292 88 385Q0 324 -88 385Q-141 292 -246 309Q-253 202 -356 171Q-316 72 -395 0Q-316 -72 -356 -171Q-253 -202 -246 -309Q-141 -292 -88 -385Q-0 -324 88 -385Q141 -292 246 -309Q253 -202 356 -171Q316 -72 395 -0"/><path pathLength="1" style="--d:0.70s" d="M520 0Q416 95 469 226Q333 266 324 407Q185 384 116 507Q0 426 -116 507Q-185 384 -324 407Q-333 266 -469 226Q-416 95 -520 0Q-416 -95 -469 -226Q-333 -266 -324 -407Q-185 -384 -116 -507Q-0 -426 116 -507Q185 -384 324 -407Q333 -266 469 -226Q416 -95 520 -0"/><path pathLength="1" style="--d:0.78s" d="M670 0Q536 122 604 291Q430 343 418 524Q238 495 149 653Q0 549 -149 653Q-238 495 -418 524Q-430 343 -604 291Q-536 122 -670 0Q-536 -122 -604 -291Q-430 -343 -418 -524Q-238 -495 -149 -653Q-0 -549 149 -653Q238 -495 418 -524Q430 -343 604 -291Q536 -122 670 -0"/><path pathLength="1" style="--d:0.86s" d="M850 0Q680 155 766 369Q545 435 530 665Q302 628 189 829Q0 697 -189 829Q-302 628 -530 665Q-545 435 -766 369Q-680 155 -850 0Q-680 -155 -766 -369Q-545 -435 -530 -665Q-302 -628 -189 -829Q-0 -697 189 -829Q302 -628 530 -665Q545 -435 766 -369Q680 -155 850 -0"/></svg><i style="left:11%;top:15%;--d:0.58s"></i><i style="left:25%;top:89%;--d:1.35s"></i><i style="left:36%;top:81%;--d:0.71s"></i><i style="left:8%;top:78%;--d:1.18s"></i><i style="left:59%;top:85%;--d:0.89s"></i><i style="left:96%;top:69%;--d:1.45s"></i><i style="left:73%;top:60%;--d:1.00s"></i><i style="left:8%;top:7%;--d:0.86s"></i><i style="left:44%;top:52%;--d:0.92s"></i><i style="left:71%;top:25%;--d:1.06s"></i><i style="left:34%;top:33%;--d:0.52s"></i><i style="left:45%;top:26%;--d:0.64s"></i><i style="left:69%;top:50%;--d:1.50s"></i><i style="left:90%;top:75%;--d:0.68s"></i><i style="left:61%;top:57%;--d:1.23s"></i><i style="left:50%;top:79%;--d:0.85s"></i><i style="left:61%;top:24%;--d:1.45s"></i><i style="left:55%;top:95%;--d:1.24s"></i><i style="left:87%;top:71%;--d:0.75s"></i><i style="left:39%;top:67%;--d:1.00s"></i><i style="left:49%;top:88%;--d:1.38s"></i><i style="left:63%;top:48%;--d:1.07s"></i><i style="left:75%;top:96%;--d:0.96s"></i><i style="left:88%;top:32%;--d:1.44s"></i><span class="spider"><svg viewBox="0 0 80 70" width="80" height="70"><path d="M32 22q-20 -12 -28 -12M32 27q-20 -12 -28 0M32 32q-20 -12 -28 10M32 36q-20 -12 -28 20M48 22q20 -12 28 -12M48 27q20 -12 28 0M48 32q20 -12 28 10M48 36q20 -12 28 20"/><ellipse cx="40" cy="36" rx="11" ry="15"/><circle cx="40" cy="19" r="8"/><circle class="eye" cx="37" cy="16" r="2"/><circle class="eye" cx="43" cy="16" r="2"/></svg></span><div><b>SUDIP</b> <b>SHRESTHA</b></div></div>
     <div class="floating-shapes">
         <div class="shape shape1"></div>
         <div class="shape shape2"></div>
@@ -1804,14 +1840,6 @@ With a strong teaching approach focused on clarity and structure, I am passionat
 })();
 </script>
 <script>
-// hold the name intro and hero until the flower has bloomed
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  document.getAnimations().forEach(a => {
-    if (a.effect.target?.closest('#intro, .hero'))
-      a.effect.updateTiming({ delay: a.effect.getTiming().delay + 1600 });
-  });
-</script>
-<script>
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const colors = ["#a855f7", "#c084fc", "#ec4899", "#7c3aed"];
@@ -1821,10 +1849,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
     document.body.appendChild(p);
     p.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720 - 360}deg)` }], { duration: ms, delay, easing: "ease-out" }).onfinish = () => p.remove();
   }
-  // petal shower when the page opens
+  // spark shower when the page opens
   for (let i = 0; i < 40; i++)
-    petal(Math.random() * innerWidth, -30, Math.random() * 200 - 100, innerHeight * (0.7 + Math.random() * 0.4), 3000 + Math.random() * 2000, 3200 + Math.random() * 1500);
-  // tap anywhere: small flower burst
+    petal(Math.random() * innerWidth, -30, Math.random() * 200 - 100, innerHeight * (0.7 + Math.random() * 0.4), 3000 + Math.random() * 2000, 2600 + Math.random() * 1500);
+  // tap anywhere: spark burst
   addEventListener("click", e => {
     for (let i = 0; i < 10; i++) {
       const a = i / 10 * 6.283;
