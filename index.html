@@ -1387,7 +1387,6 @@ footer a:hover{translate:6px 0;color:var(--accent)}
 /* ===== EXTRA PUNCH (transform + opacity only) ===== */
 #web{animation:webup .5s cubic-bezier(.8,0,.2,1) 3s forwards}
 @keyframes webup{to{opacity:0;transform:scale(2.2);visibility:hidden}}
-#web{animation-duration:.7s!important;animation-timing-function:cubic-bezier(.6,0,.8,.4)!important}
 #web .corner{position:absolute;width:42vmin;height:42vmin;animation:corner .6s cubic-bezier(.2,1.5,.4,1) var(--d) both}
 @keyframes corner{from{opacity:0;transform:scale(0)}}
 #web .ring{position:absolute;width:40vmin;height:40vmin;border:3px solid #c084fc;border-radius:50%;opacity:0;animation:boom .8s ease-out var(--d) both}
@@ -1975,5 +1974,13 @@ With a strong teaching approach focused on clarity and structure, I am passionat
   web.insertAdjacentHTML('beforeend', '<span class="streak"></span><p class="title">Computer Science Teacher</p>');
 })();
 </script>
+<style>
+/* ===== ENDING: spider yanks the web up ===== */
+#web{animation:yank .9s linear 2.8s both!important;will-change:transform;box-shadow:0 6px 0 #a855f7}
+@keyframes yank{0%{transform:translateY(0);animation-timing-function:ease-out}30%{transform:translateY(5vh);animation-timing-function:cubic-bezier(.6,0,.7,1)}99%{transform:translateY(-105vh)}to{transform:translateY(-105vh);visibility:hidden}}
+#web .spider{animation:drop2 1.2s ease-out .8s both,grab .5s ease-in-out 2.4s forwards}
+@keyframes grab{40%{translate:-50% -45px}to{translate:-50% 55px}}
+@media (prefers-reduced-motion:reduce){#web{display:none}}
+</style>
 </body>
 </html>
