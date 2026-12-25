@@ -1298,9 +1298,47 @@ section,.strip{overflow-x:clip}
 @keyframes wiggle{50%{rotate:6deg;translate:0 -5px}}
 @media (max-width: 480px) {.callwrap{width:100%;order:2;margin-bottom:80px}.callwrap>a{flex:1;justify-content:center}}
 </style>
+<style>
+.callwrap>a{animation:ring 3s ease 2.4s infinite}
+@keyframes ring{0%,54%,82%,100%{rotate:0deg;scale:1;box-shadow:none}58%{rotate:-7deg;scale:1.12;box-shadow:0 0 30px #a855f7}62%{rotate:7deg}66%{rotate:-5deg}70%{rotate:5deg;scale:1.1;box-shadow:0 0 30px #a855f7}75%{rotate:-2deg}}
+</style>
+<style>
+#bloom{position:fixed;inset:0;z-index:20001;display:grid;place-items:center;background:#0a0a0a;animation:bloomout .45s ease-in 1.45s forwards}
+#bloom svg{width:min(70vw,420px);overflow:visible;animation:turn 1.9s ease-out both}
+#bloom ellipse{opacity:.85;animation:petal .7s cubic-bezier(.2,1.5,.4,1) var(--d) both}
+#bloom circle{animation:petal .5s ease .8s both}
+@keyframes petal{from{transform:scale(0);opacity:0}}
+@keyframes turn{from{rotate:-90deg}}
+@keyframes bloomout{to{opacity:0;scale:2.5;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#bloom{display:none}}
+</style>
+<style>
+.fx s{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fde68a;box-shadow:0 0 12px 4px #a855f7;animation:firefly 1.5s ease-in-out var(--d) both}
+@keyframes firefly{from{opacity:0;scale:0}30%,70%{opacity:1;scale:1.3}50%{opacity:.3}to{opacity:.8;translate:var(--x) -90px}}
+</style>
+<style>
+/* ===== SECTION EFFECTS ===== */
+.about-content{position:relative}
+.about-content::after{content:'';display:block;height:3px;width:120px;margin:28px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#a855f7,#ec4899,transparent);animation:breathe 2.5s ease-in-out infinite}
+@keyframes breathe{50%{width:80%}}
+.gallery-item{overflow:hidden}
+.gallery-item img{transition:scale .6s,rotate .6s}
+.gallery-item:hover img{scale:1.12;rotate:2deg}
+.gallery-item::before{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transition:left .7s}
+.gallery-item:hover::before{left:130%}
+.cv-section a{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(168,85,247,.7)}to{box-shadow:0 0 0 18px rgba(168,85,247,0)}}
+.contact-form-container :is(input,textarea):focus{box-shadow:0 0 18px #a855f7;transition:box-shadow .3s}
+footer{position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#7c3aed,#ec4899,#c084fc,#7c3aed) 0 0/200% 100%;animation:flow 3s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+footer a{display:inline-block;transition:translate .25s,color .25s}
+footer a:hover{translate:6px 0;color:var(--accent)}
+</style>
 </head>
 <body data-theme="dark">
-    <div id="intro" aria-hidden="true"><u class="c" style="--d:1.40s;left:0%"></u><u class="c" style="--d:1.47s;left:20%"></u><u class="c" style="--d:1.54s;left:40%"></u><u class="c" style="--d:1.61s;left:60%"></u><u class="c" style="--d:1.68s;left:80%"></u><u style="--d:1.25s;left:0%"></u><u style="--d:1.32s;left:20%"></u><u style="--d:1.39s;left:40%"></u><u style="--d:1.46s;left:60%"></u><u style="--d:1.53s;left:80%"></u><div class="fx"><s style="left:6%;top:9%;--d:0.00s">&lt;/&gt;</s><s style="left:29%;top:16%;--d:0.05s">{ }</s><s style="left:59%;top:12%;--d:0.10s">01</s><s style="left:80%;top:6%;--d:0.15s">#</s><s style="left:4%;top:39%;--d:0.20s">( );</s><s style="left:34%;top:47%;--d:0.25s">[ ]</s><s style="left:57%;top:51%;--d:0.30s">//</s><s style="left:90%;top:39%;--d:0.35s">=&gt;</s><s style="left:6%;top:81%;--d:0.40s">&amp;&amp;</s><s style="left:36%;top:78%;--d:0.45s">SQL</s><s style="left:57%;top:85%;--d:0.50s">CSS</s><s style="left:80%;top:86%;--d:0.55s">&lt;h1&gt;</s><q></q><p>&gt; Computer Science Teacher_</p></div><div class="in-name"><b><i style="--d:0.100s">S</i><i style="--d:0.145s">U</i><i style="--d:0.190s">D</i><i style="--d:0.235s">I</i><i style="--d:0.280s">P</i></b><b><i style="--d:0.325s">S</i><i style="--d:0.370s">H</i><i style="--d:0.415s">R</i><i style="--d:0.460s">E</i><i style="--d:0.505s">S</i><i style="--d:0.550s">T</i><i style="--d:0.595s">H</i><i style="--d:0.640s">A</i></b><em></em></div></div>
+    <div id="bloom" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g transform="rotate(0.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.00s"/></g><g transform="rotate(36.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.04s"/></g><g transform="rotate(72.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.08s"/></g><g transform="rotate(108.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.12s"/></g><g transform="rotate(144.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.16s"/></g><g transform="rotate(180.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.20s"/></g><g transform="rotate(216.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.24s"/></g><g transform="rotate(252.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.28s"/></g><g transform="rotate(288.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.32s"/></g><g transform="rotate(324.0)"><ellipse cy="-46" rx="19" ry="46" fill="#7c3aed" style="--d:0.36s"/></g><g transform="rotate(22.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.30s"/></g><g transform="rotate(67.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.34s"/></g><g transform="rotate(112.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.38s"/></g><g transform="rotate(157.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.42s"/></g><g transform="rotate(202.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.46s"/></g><g transform="rotate(247.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.50s"/></g><g transform="rotate(292.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.54s"/></g><g transform="rotate(337.0)"><ellipse cy="-33" rx="16" ry="33" fill="#a855f7" style="--d:0.58s"/></g><g transform="rotate(0.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.55s"/></g><g transform="rotate(60.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.59s"/></g><g transform="rotate(120.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.63s"/></g><g transform="rotate(180.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.67s"/></g><g transform="rotate(240.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.71s"/></g><g transform="rotate(300.0)"><ellipse cy="-21" rx="12" ry="21" fill="#ec4899" style="--d:0.75s"/></g><circle r="11" fill="#fde68a"/></svg></div>
+    <div id="intro" aria-hidden="true"><u class="c" style="--d:1.40s;left:0%"></u><u class="c" style="--d:1.47s;left:20%"></u><u class="c" style="--d:1.54s;left:40%"></u><u class="c" style="--d:1.61s;left:60%"></u><u class="c" style="--d:1.68s;left:80%"></u><u style="--d:1.25s;left:0%"></u><u style="--d:1.32s;left:20%"></u><u style="--d:1.39s;left:40%"></u><u style="--d:1.46s;left:60%"></u><u style="--d:1.53s;left:80%"></u><div class="fx"><s style="left:44%;top:27%;--s:11px;--x:23px;--d:0.02s"></s><s style="left:71%;top:20%;--s:10px;--x:14px;--d:0.03s"></s><s style="left:67%;top:35%;--s:5px;--x:-49px;--d:0.22s"></s><s style="left:11%;top:38%;--s:6px;--x:10px;--d:0.21s"></s><s style="left:75%;top:23%;--s:8px;--x:20px;--d:0.31s"></s><s style="left:10%;top:81%;--s:11px;--x:-54px;--d:0.49s"></s><s style="left:8%;top:79%;--s:7px;--x:-23px;--d:0.21s"></s><s style="left:72%;top:23%;--s:9px;--x:11px;--d:0.41s"></s><s style="left:26%;top:21%;--s:8px;--x:-13px;--d:0.05s"></s><s style="left:94%;top:16%;--s:5px;--x:19px;--d:0.10s"></s><s style="left:90%;top:76%;--s:11px;--x:39px;--d:0.16s"></s><s style="left:77%;top:66%;--s:10px;--x:-22px;--d:0.12s"></s><s style="left:26%;top:39%;--s:6px;--x:13px;--d:0.15s"></s><s style="left:66%;top:51%;--s:12px;--x:-24px;--d:0.30s"></s><s style="left:12%;top:23%;--s:11px;--x:-39px;--d:0.38s"></s><s style="left:22%;top:70%;--s:11px;--x:-55px;--d:0.48s"></s><s style="left:12%;top:79%;--s:10px;--x:-17px;--d:0.35s"></s><s style="left:79%;top:71%;--s:12px;--x:-52px;--d:0.42s"></s><s style="left:37%;top:68%;--s:6px;--x:-53px;--d:0.37s"></s><s style="left:42%;top:90%;--s:12px;--x:-24px;--d:0.36s"></s><s style="left:88%;top:52%;--s:5px;--x:60px;--d:0.23s"></s><s style="left:24%;top:86%;--s:6px;--x:3px;--d:0.03s"></s><s style="left:39%;top:24%;--s:8px;--x:-10px;--d:0.20s"></s><s style="left:66%;top:18%;--s:7px;--x:-3px;--d:0.20s"></s><s style="left:38%;top:25%;--s:11px;--x:50px;--d:0.28s"></s><s style="left:93%;top:61%;--s:10px;--x:27px;--d:0.44s"></s><s style="left:32%;top:27%;--s:6px;--x:-38px;--d:0.08s"></s><s style="left:87%;top:37%;--s:5px;--x:2px;--d:0.42s"></s><s style="left:26%;top:41%;--s:9px;--x:-60px;--d:0.07s"></s><s style="left:71%;top:55%;--s:10px;--x:-44px;--d:0.35s"></s><s style="left:68%;top:87%;--s:5px;--x:-2px;--d:0.45s"></s><s style="left:90%;top:79%;--s:11px;--x:-10px;--d:0.20s"></s><s style="left:16%;top:69%;--s:11px;--x:-53px;--d:0.10s"></s><s style="left:29%;top:64%;--s:7px;--x:-46px;--d:0.17s"></s><s style="left:9%;top:21%;--s:5px;--x:12px;--d:0.08s"></s><s style="left:15%;top:54%;--s:5px;--x:-51px;--d:0.44s"></s><q></q><p>&gt; Computer Science Teacher_</p></div><div class="in-name"><b><i style="--d:0.100s">S</i><i style="--d:0.145s">U</i><i style="--d:0.190s">D</i><i style="--d:0.235s">I</i><i style="--d:0.280s">P</i></b><b><i style="--d:0.325s">S</i><i style="--d:0.370s">H</i><i style="--d:0.415s">R</i><i style="--d:0.460s">E</i><i style="--d:0.505s">S</i><i style="--d:0.550s">T</i><i style="--d:0.595s">H</i><i style="--d:0.640s">A</i></b><em></em></div></div>
     <div class="floating-shapes">
         <div class="shape shape1"></div>
         <div class="shape shape2"></div>
@@ -1763,6 +1801,60 @@ With a strong teaching approach focused on clarity and structure, I am passionat
       .map((w, i) => `<span class="wd" style="transition-delay:${i * (el.matches('.about-content p') ? 0.03 : 0.08)}s">${w}</span>`).join(' ');
     io.observe(el);
   });
+})();
+</script>
+<script>
+// hold the name intro and hero until the flower has bloomed
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.getAnimations().forEach(a => {
+    if (a.effect.target?.closest('#intro, .hero'))
+      a.effect.updateTiming({ delay: a.effect.getTiming().delay + 1600 });
+  });
+</script>
+<script>
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#a855f7", "#c084fc", "#ec4899", "#7c3aed"];
+  function petal(x, y, dx, dy, ms, delay) {
+    const p = document.createElement("i"), size = 10 + Math.random() * 12;
+    p.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${size}px;height:${size}px;border-radius:100% 0 100% 0;background:${colors[Math.random() * 4 | 0]};pointer-events:none;z-index:8000;opacity:0`;
+    document.body.appendChild(p);
+    p.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720 - 360}deg)` }], { duration: ms, delay, easing: "ease-out" }).onfinish = () => p.remove();
+  }
+  // petal shower when the page opens
+  for (let i = 0; i < 40; i++)
+    petal(Math.random() * innerWidth, -30, Math.random() * 200 - 100, innerHeight * (0.7 + Math.random() * 0.4), 3000 + Math.random() * 2000, 3200 + Math.random() * 1500);
+  // tap anywhere: small flower burst
+  addEventListener("click", e => {
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * 6.283;
+      petal(e.clientX, e.clientY, Math.cos(a) * 70, Math.sin(a) * 70, 700, 0);
+    }
+  });
+})();
+</script>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // play an entrance once, when the element scrolls into view
+  function enter(selector, frames, gap = 120) {
+    const els = [...document.querySelectorAll(selector)];
+    const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.animate(frames, { duration: 800, delay: i * gap, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' });
+      io.unobserve(e.target);
+    }), { threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+  }
+  // resources: cards flip in
+  enter('.cards-grid .glass-card', [{ transform: 'perspective(900px) rotateY(-90deg)' }, { transform: 'perspective(900px) rotateY(0deg)' }]);
+  // photography: photos drop in tilted, like prints on a table
+  enter('.gallery-item', [{ rotate: '-12deg', scale: 0.6 }, { rotate: '0deg', scale: 1 }]);
+  // CV box pops
+  enter('.cv-section', [{ scale: 0.7 }, { scale: 1 }]);
+  // contact: fields slide in one by one
+  enter('.contact-form-container :is(input, textarea, button)', [{ translate: '-60px 0', opacity: 0 }, { translate: '0 0', opacity: 1 }]);
+  // footer columns rise
+  enter('.footer-section', [{ translate: '0 50px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 180);
 })();
 </script>
 </body>
