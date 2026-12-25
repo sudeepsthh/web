@@ -1975,12 +1975,31 @@ With a strong teaching approach focused on clarity and structure, I am passionat
 })();
 </script>
 <style>
-/* ===== ENDING: spider yanks the web up ===== */
-#web{animation:yank .9s linear 2.8s both!important;will-change:transform;box-shadow:0 6px 0 #a855f7}
-@keyframes yank{0%{transform:translateY(0);animation-timing-function:ease-out}30%{transform:translateY(5vh);animation-timing-function:cubic-bezier(.6,0,.7,1)}99%{transform:translateY(-105vh)}to{transform:translateY(-105vh);visibility:hidden}}
-#web .spider{animation:drop2 1.2s ease-out .8s both,grab .5s ease-in-out 2.4s forwards}
-@keyframes grab{40%{translate:-50% -45px}to{translate:-50% 55px}}
-@media (prefers-reduced-motion:reduce){#web{display:none}}
+/* ===== THROWN WEB + SUCK BACK ===== */
+#web{animation:webgone .4s ease 3.4s forwards!important}
+@keyframes webgone{to{opacity:0;visibility:hidden}}
+#web .sheet{position:absolute;inset:0;display:block;text-shadow:none;transform-origin:center;will-change:transform,translate,scale;animation:suck .65s cubic-bezier(.7,-.3,.9,.6) 2.75s forwards}
+@keyframes suck{to{translate:50vw 50vh;scale:0;rotate:35deg}}
+#web .sheet>svg:not(.corner){animation:splat .45s cubic-bezier(.2,1.7,.35,1) .28s both}
+@keyframes splat{from{transform:scale(.02) rotate(-12deg);opacity:0}15%{opacity:1}}
+#web .thread{position:absolute;left:50%;top:50%;width:75vmax;height:3px;background:linear-gradient(90deg,#fff,#c084fc);transform-origin:0 50%;rotate:var(--a);animation:shoot .3s ease-in both}
+@keyframes shoot{from{translate:calc(var(--x)) calc(var(--y));scale:.1 1}}
+#web>div:not(.sheet),#web .title{animation:vanish .4s ease-in 2.8s forwards}
+#web .title{animation:rise2 .6s ease 1.5s both,vanish .4s ease-in 2.8s forwards}
+@keyframes vanish{to{opacity:0;scale:.6;translate:0 20px}}
 </style>
+<script>
+(() => {
+  const web = document.getElementById('web');
+  if (!web) return;
+  const sheet = document.createElement('div');
+  sheet.className = 'sheet';
+  web.querySelectorAll(':scope > svg, :scope > .spider, :scope > .baby, :scope > .streak').forEach(el => sheet.appendChild(el));
+  web.prepend(sheet);
+  // the shot: a thread flies in from the bottom-right corner
+  const a = Math.atan2(innerHeight, innerWidth) * 180 / Math.PI;
+  sheet.insertAdjacentHTML('beforeend', `<span class="thread" style="--a:${a}deg;--x:50vw;--y:50vh"></span>`);
+})();
+</script>
 </body>
 </html>
